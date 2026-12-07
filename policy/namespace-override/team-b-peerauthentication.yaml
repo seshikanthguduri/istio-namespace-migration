@@ -1,0 +1,13 @@
+# Namespace level policy. A PeerAuthentication in a workload namespace
+# overrides the mesh-wide default for that namespace only.
+# The demo applies this while the mesh is still PERMISSIVE to prove the
+# override is real: team-b goes STRICT early, team-a stays PERMISSIVE,
+# and a plaintext caller can still reach team-a but not team-b.
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: team-b
+spec:
+  mtls:
+    mode: STRICT

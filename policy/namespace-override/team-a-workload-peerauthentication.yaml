@@ -1,0 +1,20 @@
+# Workload level policy. A PeerAuthentication with a selector applies to
+# one workload only and overrides both the namespace policy and the mesh
+# default for that workload.
+# This example pins the catalog workload to STRICT on port 8080 while the
+# rest of its namespace is still PERMISSIVE. It is the finest grain Istio
+# offers, and the demo uses it to show the third enforcement level.
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: catalog-strict
+  namespace: team-a
+spec:
+  selector:
+    matchLabels:
+      app: catalog
+  mtls:
+    mode: PERMISSIVE
+  portLevelMtls:
+    "8080":
+      mode: STRICT
