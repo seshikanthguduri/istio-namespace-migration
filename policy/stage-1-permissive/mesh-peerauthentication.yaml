@@ -1,0 +1,13 @@
+# Stage 1: the mesh-wide default while migration is in progress.
+# Applied in istio-system, so it is the mesh (cluster) level policy.
+# PERMISSIVE accepts both plaintext and mTLS. That is what makes a gradual
+# rollout possible: workloads still outside the mesh can keep calling
+# workloads that are already inside.
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: PERMISSIVE
