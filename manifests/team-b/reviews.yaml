@@ -1,0 +1,57 @@
+# reviews: a server workload owned by team-b. It exists so the namespace
+# override stage has something real to check: once team-b has its own
+# STRICT PeerAuthentication, plaintext calls into reviews fail while
+# plaintext calls into team-a (still on the mesh PERMISSIVE default)
+# keep working.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reviews
+  namespace: team-b
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reviews
+  namespace: team-b
+  labels:
+    app: reviews
+spec:
+  selector:
+    app: reviews
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews
+  namespace: team-b
+  labels:
+    app: reviews
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviews
+  template:
+    metadata:
+      labels:
+        app: reviews
+    spec:
+      serviceAccountName: reviews
+      containers:
+        - name: reviews
+          image: registry.internal.example.com/demo/httpbin:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi

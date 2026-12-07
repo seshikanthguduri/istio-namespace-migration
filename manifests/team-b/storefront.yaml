@@ -1,0 +1,55 @@
+# storefront: a client workload owned by team-b. It calls catalog in team-a
+# across the namespace boundary. It plays the meshed caller role: after the
+# global STRICT flip, its calls keep working because its sidecar speaks
+# mTLS, while callers without a sidecar stop working.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: storefront
+  namespace: team-b
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: storefront
+  namespace: team-b
+  labels:
+    app: storefront
+spec:
+  selector:
+    app: storefront
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storefront
+  namespace: team-b
+  labels:
+    app: storefront
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: storefront
+  template:
+    metadata:
+      labels:
+        app: storefront
+    spec:
+      serviceAccountName: storefront
+      containers:
+        - name: storefront
+          image: registry.internal.example.com/demo/curl:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sleep", "infinity"]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
