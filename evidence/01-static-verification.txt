@@ -1,0 +1,27 @@
+test_every_image_uses_the_placeholder_registry (test_manifests.TestGuardrails.test_every_image_uses_the_placeholder_registry) ... ok
+test_external_secret_template_is_marked_and_holds_no_values (test_manifests.TestGuardrails.test_external_secret_template_is_marked_and_holds_no_values) ... ok
+test_no_platform_specific_apis_in_production_manifests (test_manifests.TestGuardrails.test_no_platform_specific_apis_in_production_manifests) ... ok
+test_no_public_registry_in_production_files (test_manifests.TestGuardrails.test_no_public_registry_in_production_files) ... ok
+test_no_namespace_is_pre_enrolled (test_manifests.TestNamespaces.test_no_namespace_is_pre_enrolled) ... ok
+test_three_namespaces_exist (test_manifests.TestNamespaces.test_three_namespaces_exist) ... ok
+test_namespace_override_targets_team_b_only (test_manifests.TestPolicyStaging.test_namespace_override_targets_team_b_only) ... ok
+test_stage1_mesh_policy_is_permissive (test_manifests.TestPolicyStaging.test_stage1_mesh_policy_is_permissive) ... ok
+test_stage2_is_the_same_object_flipped_to_strict (test_manifests.TestPolicyStaging.test_stage2_is_the_same_object_flipped_to_strict) ... ok
+test_three_enforcement_levels_are_three_objects (test_manifests.TestPolicyStaging.test_three_enforcement_levels_are_three_objects) ... ok
+test_workload_override_selects_catalog_and_one_port (test_manifests.TestPolicyStaging.test_workload_override_selects_catalog_and_one_port) ... ok
+test_only_the_registry_name_changes_per_platform (test_manifests.TestPortability.test_only_the_registry_name_changes_per_platform) ... ok
+test_canary_subsets_and_weights (test_manifests.TestRoutingSurvivesMigration.test_canary_subsets_and_weights) ... ok
+test_destination_rule_uses_istio_mutual (test_manifests.TestRoutingSurvivesMigration.test_destination_rule_uses_istio_mutual) ... ok
+test_mirror_rule_present (test_manifests.TestRoutingSurvivesMigration.test_mirror_rule_present) ... ok
+test_enroll_script_labels_the_namespace (test_manifests.TestScripts.test_enroll_script_labels_the_namespace) ... ok
+test_flip_script_applies_stage2 (test_manifests.TestScripts.test_flip_script_applies_stage2) ... ok
+test_install_script_starts_permissive (test_manifests.TestScripts.test_install_script_starts_permissive) ... ok
+test_client_and_server_in_team_b (test_manifests.TestWorkloads.test_client_and_server_in_team_b) ... ok
+test_every_deployment_has_a_service_account (test_manifests.TestWorkloads.test_every_deployment_has_a_service_account) ... ok
+test_legacy_client_in_ops (test_manifests.TestWorkloads.test_legacy_client_in_ops) ... ok
+test_two_server_workloads_in_team_a (test_manifests.TestWorkloads.test_two_server_workloads_in_team_a) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.302s
+
+OK

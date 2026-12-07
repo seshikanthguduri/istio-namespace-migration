@@ -1,0 +1,25 @@
+Portability check: the same production manifests rendered with each platform registry name.
+Only the image registry changes. Parsed YAML compared with image fields normalized.
+
+placeholder (as committed):
+  registry.internal.example.com/demo/curl:latest
+  registry.internal.example.com/demo/httpbin:latest
+
+EKS (ECR):
+  123456789012.dkr.ecr.us-east-1.amazonaws.com/demo/curl:latest
+  123456789012.dkr.ecr.us-east-1.amazonaws.com/demo/httpbin:latest
+
+GKE (Artifact Registry):
+  us-central1-docker.pkg.dev/example-project/internal/demo/curl:latest
+  us-central1-docker.pkg.dev/example-project/internal/demo/httpbin:latest
+
+AKS (ACR):
+  exampleinternal.azurecr.io/demo/curl:latest
+  exampleinternal.azurecr.io/demo/httpbin:latest
+
+Image paths after the registry name are identical on every platform: True
+
+== full test suite ==
+Ran 22 tests in 0.293s
+
+OK

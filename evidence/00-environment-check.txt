@@ -1,0 +1,24 @@
+Environment check for a live kind + Istio run
+Date (UTC): Mon Dec  7 19:07:20 UTC 2026
+
+== tools on PATH ==
+docker: not found
+kind: not found
+kubectl: not found
+istioctl: not found
+podman: /usr/bin/podman
+
+== host ==
+4
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7704         220          73         339         229
+Swap:           1023         387         636
+
+== podman run test ==
+Error: mounting storage for container eaa3e6b5f6b57db118be8caaa77709f5f0bf3ff0d7c2e1d7cee134554baf709d: creating overlay mount to /var/lib/containers/storage/overlay/d64d6818172c8e6446de22777a50150e166d73724519bf669e1019991c94608f/merged, mount_data="lowerdir=/var/lib/containers/storage/overlay/l/S7PTW3X5WKWR2YEKWOO2326AVA,upperdir=/var/lib/containers/storage/overlay/d64d6818172c8e6446de22777a50150e166d73724519bf669e1019991c94608f/diff,workdir=/var/lib/containers/storage/overlay/d64d6818172c8e6446de22777a50150e166d73724519bf669e1019991c94608f/work,volatile": using mount program /usr/bin/fuse-overlayfs: unknown argument ignored: lazytime
+fuse: device not found, try 'modprobe fuse' first
+fuse-overlayfs: cannot mount: No such file or directory
+: exit status 1
+
+== /dev/fuse ==
+ls: cannot access '/dev/fuse': No such file or directory
