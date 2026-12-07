@@ -1,0 +1,27 @@
+# The three namespaces used by the demo.
+# team-a and team-b are product team namespaces that migrate into the mesh.
+# ops is a caller that never joins the mesh. It stands in for batch jobs,
+# vendor tooling, and other callers that have to be inventoried before the
+# global STRICT flip.
+# Note: no istio-injection label here. Enrollment is a separate, deliberate
+# step per namespace, done by scripts/03-enroll-namespace.sh.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+  labels:
+    team: team-a
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-b
+  labels:
+    team: team-b
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ops
+  labels:
+    team: ops
