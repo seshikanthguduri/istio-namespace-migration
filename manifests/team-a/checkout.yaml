@@ -1,0 +1,59 @@
+# checkout: a second workload in team-a. It exists so the demo can show two
+# workloads in the same namespace picking up sidecars at two different
+# release windows, not in one forced restart.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: checkout
+  namespace: team-a
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout
+  namespace: team-a
+  labels:
+    app: checkout
+    version: v1
+spec:
+  selector:
+    app: checkout
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-v1
+  namespace: team-a
+  labels:
+    app: checkout
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: checkout
+        version: v1
+    spec:
+      serviceAccountName: checkout
+      containers:
+        - name: checkout
+          image: registry.internal.example.com/demo/httpbin:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi

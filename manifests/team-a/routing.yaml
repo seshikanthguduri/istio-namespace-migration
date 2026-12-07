@@ -1,0 +1,45 @@
+# Routing for catalog, kept stable through the whole migration.
+# The canary split (90/10 between v1 and v2 subsets) and the mirror rule
+# show that traffic management behavior does not change when a workload
+# picks up a sidecar or when mTLS mode changes.
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: catalog
+  namespace: team-a
+spec:
+  host: catalog
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
+  subsets:
+    - name: v1
+      labels:
+        version: v1
+    - name: v2
+      labels:
+        version: v2
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: catalog
+  namespace: team-a
+spec:
+  hosts:
+    - catalog
+  http:
+    - route:
+        - destination:
+            host: catalog
+            subset: v1
+          weight: 90
+        - destination:
+            host: catalog
+            subset: v2
+          weight: 10
+      mirror:
+        host: catalog
+        subset: v2
+      mirrorPercentage:
+        value: 5
