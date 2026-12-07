@@ -308,3 +308,14 @@ The migration uses the levels in this order:
 - Global PeerAuthentication set to STRICT in its own change window,
   per cluster.
 - Rollback steps tested at least once on a non-critical namespace.
+
+## Multi-cluster and disaster readiness
+
+The notes above treat several clusters as repetitions of the
+per-cluster sequence. When the clusters are connected into one mesh,
+two companion documents take over: `docs/multi-cluster.md` covers
+shared trust, the multi-primary topology, east-west gateways,
+locality failover, and how this plan's per-cluster STRICT flip
+composes with cross-cluster callers; `docs/disaster-scenarios.md`
+covers the failure modes that only exist once clusters are
+connected, and ends with a quarterly drill checklist.
