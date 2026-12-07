@@ -1,0 +1,42 @@
+# legacy-client: a caller that never joins the mesh. It runs in the ops
+# namespace, which is never labeled for injection. It stands in for the
+# callers that exist in every real platform: batch jobs, monitoring probes,
+# vendor tools. Its calls succeed while the mesh is PERMISSIVE and fail
+# after the global STRICT flip, which is exactly the behavior the
+# migration plan tells teams to inventory before flipping.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: legacy-client
+  namespace: ops
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacy-client
+  namespace: ops
+  labels:
+    app: legacy-client
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: legacy-client
+  template:
+    metadata:
+      labels:
+        app: legacy-client
+    spec:
+      serviceAccountName: legacy-client
+      containers:
+        - name: legacy-client
+          image: registry.internal.example.com/demo/curl:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sleep", "infinity"]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
