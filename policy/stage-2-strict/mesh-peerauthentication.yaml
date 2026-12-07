@@ -1,0 +1,13 @@
+# Stage 2: the mesh-wide default after every workload has migrated.
+# Same object as stage 1, one field different. STRICT accepts mTLS only.
+# Plaintext callers, like the legacy client in the ops namespace, stop
+# working at this point. That is the goal of the migration, and it is why
+# this flip is its own change, in its own window, after a PERMISSIVE soak.
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
