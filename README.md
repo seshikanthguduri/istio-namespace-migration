@@ -60,6 +60,8 @@ flowchart LR
 | `docs/getting-started.md` | A beginner friendly walkthrough of the demo, step by step, with a glossary |
 | `docs/guardrails.md` | The image and secret rules: internal registry mirroring, admission policy, External Secrets pattern |
 | `docs/platform-notes.md` | Per-platform prerequisites for EKS, GKE, AKS, and self-managed or kind |
+| `docs/multi-cluster.md` | Connecting several clusters into one mesh: shared trust, multi-primary, east-west gateways, locality failover, and how the migration sequence composes across clusters |
+| `docs/disaster-scenarios.md` | The multi-cluster failure scenarios in a fixed shape (what happens, detection, response, recovery, prevention), plus a quarterly drill checklist |
 | `docs/validation.md` | What was actually run and verified, and where |
 | `SKILL.md` | The whole approach packaged as a reusable step by step skill |
 | `manifests/` | Demo workloads: two services and a canary route in team-a, a client and a service in team-b, a non-mesh client in ops |
