@@ -13,8 +13,9 @@ working container runtime. Details and the raw output are in
 
 | Check | Result |
 | --- | --- |
-| Static test suite (`tests/test_manifests.py`), 22 tests: namespace setup, workload manifests, policy staging (PERMISSIVE then STRICT as the same object), three enforcement levels, canary and mirror config, script wiring | All 22 passed. Output: `evidence/01-static-verification.txt` |
-| Guardrail tests: no public registry references in production manifests, every image uses the internal registry placeholder, no platform specific APIs in production manifests, ExternalSecret template marked and value free | Passed, part of the 22 |
+| Static test suite (`tests/test_manifests.py`), 24 tests: namespace setup, workload manifests, policy staging (PERMISSIVE then STRICT as the same object), three enforcement levels, canary and mirror config, script wiring, plus the PQC stage overlay and its script (added Dec 9, 2026) | All 24 passed. Output: `evidence/01-static-verification.txt` |
+| PQC stage facts checked against the upstream pilot-discovery reference (istio.io, read Dec 9, 2026): COMPLIANCE_POLICY=pqc enforces X25519MLKEM768, TLS 1.3, and the two AES-GCM suites, and is labeled experimental | Matched the reference text. The live kind run of the PQC stage has NOT been done in this environment (no container runtime, same blocker as the main demo); the verification commands in `docs/post-quantum.md` are scripted, not yet observed live |
+| Guardrail tests: no public registry references in production manifests, every image uses the internal registry placeholder, no platform specific APIs in production manifests, ExternalSecret template marked and value free | Passed, part of the 24 |
 | Portability check: the same manifests rendered with EKS (ECR), GKE (Artifact Registry), and AKS (ACR) registry names; parsed YAML identical except image fields; image paths identical across platforms | Passed. Output: `evidence/02-portability-check.txt` |
 | Shell syntax of every script (`bash -n`) | Passed for all scripts in `scripts/` |
 | YAML validity of every manifest and policy file | Passed (parsed by the test suite) |
