@@ -62,6 +62,7 @@ flowchart LR
 | `docs/platform-notes.md` | Per-platform prerequisites for EKS, GKE, AKS, and self-managed or kind |
 | `docs/multi-cluster.md` | Connecting several clusters into one mesh: shared trust, multi-primary, east-west gateways, locality failover, and how the migration sequence composes across clusters |
 | `docs/disaster-scenarios.md` | The multi-cluster failure scenarios in a fixed shape (what happens, detection, response, recovery, prevention), plus a quarterly drill checklist |
+| `docs/post-quantum.md` | Post-quantum key exchange as a stage after the migration: the COMPLIANCE_POLICY=pqc setting, what it covers, what it does not, and how to verify it |
 | `docs/validation.md` | What was actually run and verified, and where |
 | `SKILL.md` | The whole approach packaged as a reusable step by step skill |
 | `manifests/` | Demo workloads: two services and a canary route in team-a, a client and a service in team-b, a non-mesh client in ops |
