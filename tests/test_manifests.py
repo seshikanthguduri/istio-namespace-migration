@@ -270,3 +270,16 @@ class TestPortability(unittest.TestCase):
                     for image in collect_images(doc):
                         self.assertTrue(image.startswith(registry + "/"),
                                         f"{platform}: {image} did not pick up the platform registry")
+
+
+class TestPqcStage(unittest.TestCase):
+    def test_pqc_overlay_sets_compliance_policy(self):
+        doc = load_one("manifests/pqc/istiooperator-pqc.yaml")
+        self.assertEqual(doc["kind"], "IstioOperator")
+        env = doc["spec"]["values"]["pilot"]["env"]
+        self.assertEqual(env["COMPLIANCE_POLICY"], "pqc")
+
+    def test_pqc_script_applies_the_overlay(self):
+        text = (ROOT / "scripts/05-enable-pqc.sh").read_text()
+        self.assertIn("manifests/pqc/istiooperator-pqc.yaml", text)
+        self.assertIn("rollout restart deployment/istiod", text)
