@@ -1,0 +1,29 @@
+# Post-quantum key exchange overlay for the demo install.
+#
+# Setting COMPLIANCE_POLICY to "pqc" on istiod makes the control plane
+# push a restricted TLS profile to every proxy in the mesh:
+#   - TLS 1.3 only
+#   - Key exchange restricted to the hybrid group X25519MLKEM768
+#     (classical X25519 combined with ML-KEM-768, FIPS 203)
+#   - Cipher suites restricted to TLS_AES_128_GCM_SHA256 and
+#     TLS_AES_256_GCM_SHA384
+# Peers that cannot offer the hybrid group fail the handshake. That is
+# the point of the setting, and it is why it lands as its own stage,
+# after the STRICT migration, never during it.
+#
+# Requires Istio 1.27 or later. The setting is experimental upstream.
+# It changes key exchange only. Workload certificates stay classical
+# (ECDSA or RSA) until ML-DSA workload keys land upstream.
+#
+# Apply with:
+#   istioctl install -f manifests/pqc/istiooperator-pqc.yaml
+# or use scripts/05-enable-pqc.sh, which does that and restarts istiod.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: pqc-compliance-overlay
+spec:
+  values:
+    pilot:
+      env:
+        COMPLIANCE_POLICY: "pqc"
